@@ -1,0 +1,1008 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Avanzado, Joemhay</title>
+<meta name="description" content="Avanzado, Joemhay. Avanzado hacia el futuro. IT student building databases, web apps, Android apps and Arduino devices.">
+<meta name="claude:search" content="Personal site of Joemhay Avanzado, an IT student in the Philippines. A green bookshelf of five books, a page-by-page educational tour journal, five selected GitHub projects, and the CV.">
+<meta property="og:title" content="Avanzado, Joemhay">
+<meta property="og:description" content="Avanzado hacia el futuro.">
+<meta property="og:type" content="website">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=EB+Garamond:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  /* Shade formula: one hue (160), lightness steps evenly */
+  :root {
+    --hue: 160;
+    --forest: oklch(0.24 0.045 var(--hue));
+    --forest-2: oklch(0.31 0.05 var(--hue));
+    --forest-3: oklch(0.36 0.06 var(--hue));
+    --mint: oklch(0.88 0.08 var(--hue));
+    --text: #F3EEDC;
+    --accent: #8E2A34;
+    --accent-hi: #A8323F;
+    --accent-lo: #6E1A22;
+    --accent-text: #A6E6C4;
+    --accent-ink: #8E2A34;
+    --on-accent: #F8F4E8;
+    --rule: rgba(243, 238, 220, 0.16);
+    --paper-bg1: #F8F4E8;
+    --paper-bg2: #F3EEDC;
+    --paper-ink: #1C2B22;
+    --paper-h: #173D2C;
+    --paper-muted: #4A5D52;
+    --paper-line: #2E6B4F;
+    --hl: rgba(150, 255, 190, 0.5);
+    --surface-strong: rgba(13, 33, 25, 0.9);
+    --tile-tint: rgba(46, 107, 79, 0.45);
+    --shadow-accent: rgba(142, 42, 52, 0.35);
+    --scrim: rgba(5, 14, 10, 0.72);
+    --photo-filter: none;
+    color-scheme: dark;
+  }
+  html[data-theme="light"] {
+    --forest: #F6F1E4;
+    --forest-2: #EFE8D6;
+    --forest-3: #EFE6D0;
+    --mint: #0F4F6E;
+    --text: #1C2B22;
+    --accent: #2FB5E6;
+    --accent-hi: #5CC8F0;
+    --accent-lo: #1E8DBF;
+    --accent-text: #0F4F6E;
+    --accent-ink: #0F4F6E;
+    --on-accent: #062230;
+    --rule: rgba(28, 43, 34, 0.16);
+    --hl: rgba(120, 205, 240, 0.5);
+    --surface-strong: rgba(246, 241, 228, 0.94);
+    --tile-tint: rgba(214, 190, 140, 0.55);
+    --shadow-accent: rgba(47, 181, 230, 0.3);
+    --scrim: rgba(60, 52, 36, 0.35);
+    --photo-filter: grayscale(1) sepia(0.6) contrast(1.03);
+    color-scheme: light;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { margin: 0; min-height: 100svh; overflow-x: hidden; background: radial-gradient(120% 70% at 50% 0%, var(--forest-3) 0%, var(--forest) 62%); color: var(--text); font-family: "EB Garamond", Georgia, "Times New Roman", serif; font-weight: 400; font-size: 18px; line-height: 1.6; -webkit-tap-highlight-color: transparent; }
+  a { color: var(--accent-text); text-decoration: none; }
+  a:hover { text-decoration: underline; text-underline-offset: 4px; }
+  :focus-visible { outline: 2px solid var(--accent-hi); outline-offset: 3px; }
+  .wrap { width: min(980px, 92%); margin: 0 auto; }
+  .icon { width: 18px; height: 18px; flex: none; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; vertical-align: -3px; }
+  h1, h2, h3, .tagline { text-wrap: balance; }
+
+  /* Neon highlighter: a soft band of light behind key words, not a solid block */
+  mark.hl { background: linear-gradient(transparent 52%, var(--hl) 52%, var(--hl) 92%, transparent 92%); color: inherit; padding: 0 0.12em; box-decoration-break: clone; -webkit-box-decoration-break: clone; }
+
+  header.top { display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 20px 0; border-bottom: 1px solid var(--rule); padding-top: calc(20px + env(safe-area-inset-top, 0px)); }
+  .brand { font-family: "Cormorant Garamond", Georgia, serif; font-weight: 700; font-size: 1.5rem; color: var(--text); }
+  .brand .dot { color: var(--accent-hi); }
+  nav ul { list-style: none; display: flex; gap: 18px; margin: 0; padding: 0; }
+  nav a { color: var(--text); opacity: 0.8; font-size: 1rem; white-space: nowrap; }
+  nav a:hover { opacity: 1; color: var(--accent-text); text-decoration: none; }
+
+  .hero { padding: 56px 0 36px; display: grid; gap: 28px; grid-template-columns: 1.1fr 0.9fr; align-items: center; }
+  h1 { font-family: "Cormorant Garamond", Georgia, serif; font-weight: 700; font-size: clamp(2.6rem, 6vw, 4.2rem); line-height: 1.02; margin: 0 0 14px; }
+  .tag-row { display: flex; align-items: flex-start; gap: 12px; margin: 0 0 26px; }
+  .tagline { font-size: 1.3rem; color: var(--accent-text); margin: 0; font-style: italic; }
+  .lang { flex: none; background: transparent; border: 1px solid var(--rule); color: var(--text); border-radius: 999px; padding: 4px 10px; font: inherit; font-size: 0.9rem; cursor: pointer; display: inline-flex; gap: 6px; align-items: center; margin-top: 6px; }
+  .lang:hover { border-color: var(--accent-text); color: var(--accent-text); }
+  .cta { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+  .btn { display: inline-flex; align-items: center; gap: 8px; vertical-align: middle; height: 46px; line-height: 1; border-radius: 999px; padding: 0 22px; font: inherit; font-size: 1rem; font-weight: 500; white-space: nowrap; cursor: pointer; border: 1px solid transparent; transition: transform .2s ease, background .2s ease, color .2s ease, border-color .2s ease; }
+  .btn:active { transform: scale(0.97); }
+  .btn-ruby { color: var(--on-accent); background: linear-gradient(180deg, var(--accent-hi) 0%, var(--accent) 55%, var(--accent-lo) 100%); box-shadow: inset 0 1px 0 rgba(255,255,255,0.35), 0 8px 22px -10px var(--shadow-accent); }
+  @media (hover: hover) { .btn-ruby:hover { transform: translateY(-1px); text-decoration: none; } }
+  .btn-line { color: var(--text); border-color: var(--rule); background: transparent; }
+  .btn-line:hover { border-color: var(--accent-text); color: var(--accent-text); text-decoration: none; }
+
+  .stack { position: relative; height: 340px; }
+  .stack figure { position: absolute; margin: 0; width: 60%; aspect-ratio: 4 / 5; border-radius: 6px; overflow: hidden; box-shadow: 0 22px 40px -18px rgba(0,0,0,0.6); animation: fan .9s cubic-bezier(.2,.7,.2,1) both; }
+  .stack figure img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .stack figure:nth-child(1) { left: 0; top: 40px; --r: -6deg; --x: -10px; animation-delay: .05s; }
+  .stack figure:nth-child(2) { left: 22%; top: 10px; --r: 3deg; --x: 0px; animation-delay: .15s; }
+  .stack figure:nth-child(3) { left: 44%; top: 50px; --r: -2deg; --x: 10px; animation-delay: .25s; }
+  .stack figure:nth-child(4) { left: 14%; top: 130px; --r: 5deg; --x: 4px; animation-delay: .35s; }
+  @keyframes fan { from { opacity: 0; transform: translate(var(--x, 0), 24px) rotate(0deg); } to { opacity: 1; transform: translate(0,0) rotate(var(--r, 0deg)); } }
+
+  #work { padding: 8px 0 12px; }
+  #stage { width: 100%; height: min(68svh, 560px); min-height: 380px; border-radius: 6px; overflow: hidden; }
+  #stage canvas { display: block; width: 100%; height: 100%; }
+  .hint { text-align: center; color: var(--accent-text); opacity: 0.85; font-style: italic; font-size: 0.98rem; margin: 10px 0 0; min-height: 1.5em; }
+  .fallback-note { display: none; text-align: center; font-style: italic; opacity: 0.8; }
+
+  section.block { padding: 40px 0; border-top: 1px solid var(--rule); }
+  .label { font-size: 0.82rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--accent-text); font-weight: 500; margin: 0 0 12px; }
+  h2 { font-family: "Cormorant Garamond", Georgia, serif; font-weight: 700; font-size: 1.9rem; margin: 0 0 14px; }
+
+  /* Projects: each card carries its real screenshot, faded behind the text */
+  .projects { display: grid; gap: 16px; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); list-style: none; padding: 0; margin: 0; }
+  .project { position: relative; overflow: hidden; background: var(--forest-2); border-radius: 8px; padding: 22px; box-shadow: 0 18px 40px -26px rgba(0,0,0,0.6); display: grid; gap: 8px; align-content: start; isolation: isolate; }
+  .project::before { content: ""; position: absolute; inset: 0; background: var(--bg) center / cover no-repeat; opacity: 0.28; z-index: -2; }
+  .project::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, var(--forest-2) 0%, color-mix(in oklch, var(--forest-2) 80%, transparent) 55%, var(--forest-2) 100%); z-index: -1; }
+  .project.featured { border-left: 3px solid var(--accent-hi); }
+  .project h3 { font-family: "Cormorant Garamond", Georgia, serif; font-size: 1.5rem; margin: 0; font-weight: 700; }
+  .project p { margin: 0; opacity: 0.9; font-size: 1rem; }
+  .stack-tag { color: var(--accent-text); font-size: 0.92rem; font-variant-numeric: slashed-zero tabular-nums; }
+  .project .links { display: flex; gap: 14px; flex-wrap: wrap; margin-top: 4px; }
+  .project .links a { display: inline-flex; align-items: center; gap: 6px; font-size: 0.98rem; }
+
+  /* Index: fixed-width number column so J-001 to J-005 line up */
+  .index { list-style: none; margin: 0; padding: 0; max-width: 680px; }
+  .index li { border-bottom: 1px solid var(--rule); }
+  .index button { width: 100%; display: flex; justify-content: space-between; align-items: center; gap: 12px; background: none; border: 0; padding: 14px 2px; font: inherit; font-size: 1.12rem; color: var(--text); cursor: pointer; text-align: left; }
+  .index button:hover .name { color: var(--accent-text); }
+  .index .name { flex: 1; min-width: 0; }
+  .index .desc { display: block; font-size: 0.9rem; color: var(--accent-text); margin-top: 2px; }
+  .index .meta { display: inline-flex; align-items: center; gap: 12px; flex: none; color: var(--accent-text); font-variant-numeric: tabular-nums slashed-zero; font-size: 0.95rem; }
+  .index .num { display: inline-block; width: 6.5ch; text-align: right; white-space: nowrap; }
+
+  .cv-view { border: 1px solid var(--rule); border-radius: 8px; overflow: hidden; background: var(--paper-bg1); }
+  .cv-view iframe { display: block; width: 100%; height: 70svh; min-height: 480px; border: 0; }
+  .contact-row { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; margin-top: 8px; }
+  footer { border-top: 1px solid var(--rule); padding: 26px 0 calc(90px + env(safe-area-inset-bottom, 0px)); font-size: 0.95rem; opacity: 0.8; text-align: center; }
+
+  .to-top { position: fixed; right: 18px; bottom: calc(18px + env(safe-area-inset-bottom, 0px)); z-index: 20; background: var(--accent); color: var(--on-accent); border: 0; border-radius: 999px; padding: 10px 14px; font: inherit; font-size: 0.95rem; cursor: pointer; display: inline-flex; gap: 6px; align-items: center; opacity: 0; transform: translateY(8px); pointer-events: none; transition: opacity .25s ease, transform .25s ease; }
+  .to-top.show { opacity: 1; transform: none; pointer-events: auto; }
+
+  /* Reader */
+  .reader { position: fixed; inset: 0; z-index: 50; display: none; align-items: center; justify-content: center; background: var(--scrim); padding: 16px; }
+  .reader.open { display: flex; }
+  .leaf { position: relative; width: min(680px, 100%); max-height: calc(100svh - 32px); overflow: auto; background: linear-gradient(180deg, var(--paper-bg1), var(--paper-bg2)); color: var(--paper-ink); border-radius: 8px; padding: clamp(24px, 5vw, 48px); box-shadow: 0 30px 70px -20px rgba(0,0,0,0.6); animation: rise .35s cubic-bezier(.2,.7,.2,1) both; font-size: 1.1rem; }
+  @keyframes rise { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+  .leaf .kicker { font-size: 0.8rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--accent-ink); font-weight: 500; margin: 0 0 6px; }
+  .leaf h2 { color: var(--paper-h); font-size: clamp(1.8rem, 4vw, 2.3rem); margin-bottom: 4px; }
+  .leaf .byline { font-style: italic; color: var(--paper-muted); margin: 0 0 6px; }
+  .leaf .meta { font-size: 0.92rem; color: var(--paper-line); font-variant-numeric: slashed-zero tabular-nums; margin: 0 0 18px; }
+  .leaf .rule { height: 1px; background: linear-gradient(90deg, var(--accent), transparent); margin: 0 0 18px; }
+  .leaf p { margin: 0 0 14px; }
+  .leaf blockquote { margin: 18px 0; padding-left: 16px; border-left: 2px solid var(--accent); font-style: italic; color: var(--paper-muted); }
+  .leaf figure { margin: 18px 0; }
+  .leaf figure img { display: block; width: 100%; height: auto; border-radius: 6px; }
+  .leaf figcaption { font-size: 0.95rem; color: var(--paper-muted); margin-top: 6px; }
+  .leaf .links { margin-top: 16px; display: flex; gap: 14px; flex-wrap: wrap; }
+  .leaf .links a { color: var(--accent-ink); font-weight: 500; display: inline-flex; gap: 6px; align-items: center; }
+  .close-btn { position: fixed; top: 14px; right: 14px; z-index: 70; background: var(--forest); color: var(--text); border: 0; border-radius: 999px; padding: 10px 16px; font: inherit; font-size: 0.95rem; cursor: pointer; display: inline-flex; gap: 6px; align-items: center; box-shadow: 0 8px 20px -8px rgba(0,0,0,.6); }
+  .close-btn:hover { background: var(--accent); }
+  .close-btn:focus-visible { outline: 2px solid var(--accent-text); outline-offset: 2px; }
+
+  /* Tour pages: halftone cover, micrograph frame, one story per page */
+  .page { position: relative; padding: 4px; }
+  .page::before { content: ""; position: absolute; inset: 0; border: 1px solid var(--paper-line); border-radius: 4px; pointer-events: none; }
+  .page::after { content: ""; position: absolute; inset: 6px; border: 1px dotted var(--shadow-accent); border-radius: 2px; pointer-events: none; }
+  .page.cover { background-image: radial-gradient(circle, rgba(46,107,79,0.22) 1.2px, transparent 1.6px); background-size: 7px 7px; }
+  .page-body { padding: 16px 12px; }
+  .pager { display: flex; justify-content: space-between; align-items: center; margin-top: 18px; gap: 12px; }
+  .pager button { background: var(--paper-bg1); color: var(--paper-ink); border: 1px solid var(--rule); border-radius: 999px; padding: 8px 14px; font: inherit; font-size: 0.95rem; cursor: pointer; display: inline-flex; gap: 6px; align-items: center; }
+  .pager button:hover:not(:disabled) { border-color: var(--accent); color: var(--accent); }
+  .pager button:disabled { opacity: 0.4; cursor: default; }
+  .pager .count { font-variant-numeric: slashed-zero tabular-nums; color: var(--paper-muted); font-size: 0.92rem; }
+  .lesson-list { margin: 0 0 14px 0; padding-left: 20px; }
+  .lesson-list li { margin: 6px 0; }
+
+  /* Splash: photo flood (tinted, no halftone), headshot, certificate zooms to full screen, then a soft bending paper page turns to reveal the site */
+  .splash { position: fixed; inset: 0; z-index: 90; background: var(--forest); overflow: hidden; transition: background-color .4s ease; }
+  .splash.reveal { background-color: transparent; }
+  .splash .tile { position: absolute; border-radius: 4px; overflow: hidden; box-shadow: 0 18px 36px -16px rgba(0,0,0,.7); animation: flood 1.4s cubic-bezier(.2,.7,.2,1) both; animation-delay: var(--d); transform: rotate(var(--r)); width: var(--w); aspect-ratio: 4 / 5; }
+  .splash .tile img, .splash .pin img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .splash .tile::before, .splash .pin::before { content: ""; position: absolute; inset: 0; background: var(--tile-tint); mix-blend-mode: color; pointer-events: none; z-index: 1; }
+  @keyframes flood { from { transform: translateY(-120vh) rotate(var(--r)); } to { transform: translateY(0) rotate(var(--r)); } }
+  .splash .paper { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+  .splash .pin { position: absolute; border-radius: 4px; overflow: hidden; box-shadow: 0 24px 44px -18px rgba(0,0,0,.8); width: var(--w); aspect-ratio: 4 / 5; transform: rotate(var(--r)); opacity: 0; z-index: 3; transition: opacity .6s ease; }
+  .splash .pin.on { animation: drop .9s cubic-bezier(.2,.7,.2,1) both; }
+  .splash .pin.fade { opacity: 0; }
+  @keyframes drop { from { opacity: 0; transform: translateY(-30vh) rotate(calc(var(--r) - 8deg)); } to { opacity: 1; transform: rotate(var(--r)); } }
+  .splash .card { position: fixed; left: 0; top: 0; width: 100vw; height: 100vh; transform: translate(17vw, calc(38vh + 15vw - 50vh)) rotate(5deg) scale(0.24); transform-origin: 50% 50%; border-radius: 6px; overflow: hidden; background: var(--forest); box-shadow: 0 24px 44px -18px rgba(0,0,0,.8); opacity: 0; z-index: 4; transition: transform 1.1s cubic-bezier(.2,.7,.2,1), opacity .5s ease; }
+  .splash .card.on { opacity: 1; }
+  .splash .card.full { transform: none; border-radius: 0; box-shadow: none; }
+  .splash .card img { position: absolute; left: 50%; top: 50%; width: 100vh; height: 100vw; transform: translate(-50%, -50%) rotate(90deg); object-fit: contain; filter: var(--photo-filter); }
+  .splash .skeleton { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); width: min(300px, 72vw); aspect-ratio: 4 / 5; border-radius: 8px; display: none; z-index: 6; background: var(--surface-strong); overflow: hidden; }
+  .splash .skeleton::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, transparent, rgba(166,230,196,.18), transparent); background-size: 200% 100%; animation: shimmer 1.3s linear infinite; }
+  .splash.waiting .skeleton { display: block; }
+  @keyframes shimmer { from { background-position: 200% 0; } to { background-position: -200% 0; } }
+  @media (prefers-reduced-motion: reduce) { .splash { display: none; } }
+  .stack figure img, .leaf figure img, .splash .tile img, .splash .pin img, .card img { filter: var(--photo-filter); }
+  .theme { flex: none; width: 40px; height: 40px; border-radius: 999px; border: 1px solid var(--rule); background: transparent; color: var(--text); display: inline-grid; place-items: center; cursor: pointer; margin-left: 12px; }
+  .theme:hover { border-color: var(--accent-text); color: var(--accent-text); }
+  .theme .icon { width: 18px; height: 18px; }
+  @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; } }
+  @media (max-width: 760px) { .hero { grid-template-columns: 1fr; } .stack { height: 280px; } }
+  @media (max-width: 640px) { nav ul { gap: 12px; } nav a { font-size: 0.92rem; } }
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></symbol>
+  <symbol id="i-up" viewBox="0 0 24 24"><path d="M12 19V5M5 12l7-7 7 7"/></symbol>
+  <symbol id="i-ext" viewBox="0 0 24 24"><path d="M15 3h6v6M10 14 21 3M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></symbol>
+  <symbol id="i-dl" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"/></symbol>
+  <symbol id="i-mail" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 6-10 7L2 6"/></symbol>
+  <symbol id="i-gh" viewBox="0 0 24 24"><path d="M9 19c-4.3 1.4-4.3-2.5-6-3m12 5v-3.5c0-1 .1-1.4-.5-2 2.8-.3 5.5-1.4 5.5-6a4.6 4.6 0 0 0-1.3-3.2 4.2 4.2 0 0 0-.1-3.2s-1.1-.3-3.5 1.3a12.3 12.3 0 0 0-6.2 0C6.5 2.8 5.4 3.1 5.4 3.1a4.2 4.2 0 0 0-.1 3.2A4.6 4.6 0 0 0 4 9.5c0 4.6 2.7 5.7 5.5 6-.6.6-.6 1.2-.5 2V21"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></symbol>
+  <symbol id="i-prev" viewBox="0 0 24 24"><path d="M15 18l-6-6 6-6"/></symbol>
+  <symbol id="i-next" viewBox="0 0 24 24"><path d="M9 18l6-6-6-6"/></symbol>
+  <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></symbol>
+  <symbol id="i-moon" viewBox="0 0 24 24"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></symbol>
+  <symbol id="i-lang" viewBox="0 0 24 24"><path d="m5 8 6 6M4 14l6-6 2-3M2 5h12M7 2h1M22 22l-5-10-5 10M14 18h6"/></symbol>
+</svg>
+
+<header class="top wrap">
+  <a class="brand" href="#top" aria-label="Joem, back to top">Joem<span class="dot">.</span></a>
+  <nav aria-label="Sections">
+    <ul>
+      <li><a href="#work">Work</a></li>
+      <li><a href="#index">Index</a></li>
+      <li><a href="#cv">CV</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </nav>
+  <button class="theme" id="theme" type="button" aria-label="Switch between light and dark mode"><svg class="icon" aria-hidden="true"><use href="#i-moon"/></svg></button>
+</header>
+
+<main id="top">
+  <section class="hero wrap" aria-labelledby="title">
+    <div>
+      <h1 id="title">Avanzado, Joemhay</h1>
+      <div class="tag-row">
+        <p class="tagline" id="tagline" lang="es">Avanzado hacia el futuro.</p>
+        <button class="lang" id="lang" type="button" aria-label="Translate tagline"><svg class="icon" aria-hidden="true"><use href="#i-lang"/></svg><span id="lang-label">EN</span></button>
+      </div>
+      <div class="cta">
+        <a class="btn btn-ruby" href="#work">Open the shelf <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+        <a class="btn btn-line" href="#cv"><svg class="icon" aria-hidden="true"><use href="#i-dl"/></svg> View CV</a>
+      </div>
+    </div>
+    <div class="stack" aria-label="Photos from the educational tour">
+      <figure><img src="tour-2026/01-departure-banner.jpg" alt="The coaster welcome banner for the Educational Tour"></figure>
+      <figure><img src="tour-2026/02-jairosoft-building.jpg" alt="The Jairosoft building"></figure>
+      <figure><img src="assets/certificate-new.jpg" alt="Certificates of completion"></figure>
+      <figure><img src="tour-2026/04-inside-the-campus.jpg" alt="The grounds between stops"></figure>
+    </div>
+  </section>
+
+  <section id="work" class="wrap" aria-label="Bookshelf">
+    <div id="stage" role="img" aria-label="A bookshelf with five books: About, Education, Educational Tour, Computer Service Management System, and Resume."></div>
+    <p class="hint" id="hint">Hover a spine, then click to open.</p>
+    <p class="fallback-note" id="fallback">The interactive shelf is unavailable. Use the index below.</p>
+  </section>
+
+  <section class="block wrap" id="index">
+    <p class="label">Index</p>
+    <ul class="index" id="index-list"></ul>
+  </section>
+
+  <section id="cv" class="block wrap">
+    <p class="label">Curriculum vitae</p>
+    <div class="cv-view">
+      <iframe src="cv/Avanzado_Joemhay_CV.pdf#view=FitH" title="Joemhay Christman de Real Avanzado, CV"></iframe>
+    </div>
+    <div class="contact-row" style="margin-top:14px">
+      <a class="btn btn-line" href="cv/Avanzado_Joemhay_CV.pdf" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#i-ext"/></svg> Open CV in new tab</a>
+    </div>
+  </section>
+
+  <section id="contact" class="block wrap">
+    <p class="label">Contact</p>
+    <h2>Say hello</h2>
+    <div class="contact-row">
+      <a class="btn btn-ruby" href="mailto:avanzadojoemhay@gmail.com?subject=Hello%20Joemhay"><svg class="icon" aria-hidden="true"><use href="#i-mail"/></svg> Email me</a>
+      <a class="btn btn-line" href="https://github.com/joemy14" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#i-gh"/></svg> GitHub</a>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">© 2026 Avanzado, Joemhay</div>
+</footer>
+
+<button class="to-top" id="to-top" type="button"><svg class="icon" aria-hidden="true"><use href="#i-up"/></svg>Top</button>
+
+<div class="reader" id="reader" role="dialog" aria-modal="true" aria-labelledby="reader-title" aria-hidden="true">
+  <button class="close-btn" id="close" type="button"><svg class="icon" aria-hidden="true"><use href="#i-x"/></svg>Close</button>
+  <article class="leaf" id="leaf" tabindex="-1">
+    <div id="r-content"></div>
+  </article>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+(function () {
+  const FILES = {"2b92a4b42fc1972fce5529351fec916c": "tour-2026/01-departure-banner.jpg", "889e6378cda6f4f06549ff43cd4a8e21": "tour-2026/02-jairosoft-building.jpg", "c7d224cc8bb5c7d3742b8fcea3d26f4d": "tour-2026/03-the-talk.jpg", "477af8b05ae7b25d6ba561db880625c4": "tour-2026/04-inside-the-campus.jpg", "f598e082bc0d26c375764cb10c032153": "tour-2026/05-certificates.jpg", "6b0f50be8a51fdabffc61b391f43cf31": "tour-2026/06-journal.jpg", "d30f1f0e82918c166d80ff106309c928": "assets/certificate-new.jpg", "b6cb412cc359da0335031883c7d020d4": "cv/headshot.jpg", "a905985bc5924b0cd4e525eb11a176ad": "cv/Avanzado_Joemhay_CV.pdf", "4eb5bb2b4d20a89f84fb21b45192b56c": "assets/buffet-food.jpg", "700e0e389faed34d4caca54f175dd157": "assets/psso.jpg", "59e59fc7153e45a587120b863e7f1499": "assets/central911.jpg", "f07fee0a4fb6af3b0971c77f5d0a9fd9": "assets/activesystems.jpg", "15f23ee1406d5cbcd729c8a7dad88416": "assets/crop-csms.jpg", "a564cd78f92955340030535f12f8378c": "assets/crop-janas.jpg", "10b95e4657ed1027d2e194cf438a8563": "assets/crop-petbowl.jpg", "4054b347b0bfccf9e989081d7f4b81d0": "assets/crop-netauto.jpg", "e349747675b3dc5485153199c618a8ae": "assets/crop-flashlearn.jpg"};
+  const blob = (id) => FILES[id] || ('/_blob/' + id);
+  // Theme: follows the phone's system setting, then the visitor's choice for this session
+  const themeBtn = document.getElementById("theme");
+  let sceneThemeSetter = null;
+  const applyTheme = (t) => {
+    document.documentElement.dataset.theme = t;
+    themeBtn.querySelector("use").setAttribute("href", t === "light" ? "#i-moon" : "#i-sun");
+    themeBtn.setAttribute("aria-pressed", t === "light" ? "true" : "false");
+    if (sceneThemeSetter) sceneThemeSetter(t === "light");
+  };
+  let savedTheme = null;
+  try { savedTheme = sessionStorage.getItem("theme"); } catch (e) {}
+  const systemLight = window.matchMedia && window.matchMedia("(prefers-color-scheme: light)").matches;
+  applyTheme(savedTheme || (systemLight ? "light" : "dark"));
+  themeBtn.addEventListener("click", () => {
+    const next = document.documentElement.dataset.theme === "light" ? "dark" : "light";
+    try { sessionStorage.setItem("theme", next); } catch (e) {}
+    applyTheme(next);
+  });
+
+  // Splash: scatter, headshot, certificate zooms to full screen, then a bending paper page turns (three.js) to reveal the site.
+  // ONCE_PER_SESSION is false while you are testing, so it plays on every open.
+  (function splash() {
+    const ONCE_PER_SESSION = true;
+    const IDS = [
+      "b6cb412cc359da0335031883c7d020d4", "d30f1f0e82918c166d80ff106309c928", "2b92a4b42fc1972fce5529351fec916c",
+      "889e6378cda6f4f06549ff43cd4a8e21", "c7d224cc8bb5c7d3742b8fcea3d26f4d", "477af8b05ae7b25d6ba561db880625c4",
+      "6b0f50be8a51fdabffc61b391f43cf31", "4eb5bb2b4d20a89f84fb21b45192b56c", "700e0e389faed34d4caca54f175dd157",
+      "59e59fc7153e45a587120b863e7f1499", "f07fee0a4fb6af3b0971c77f5d0a9fd9", "15f23ee1406d5cbcd729c8a7dad88416",
+      "a564cd78f92955340030535f12f8378c", "10b95e4657ed1027d2e194cf438a8563", "e349747675b3dc5485153199c618a8ae",
+      "4054b347b0bfccf9e989081d7f4b81d0"
+    ];
+    const HEADSHOT = "b6cb412cc359da0335031883c7d020d4";
+    const CERT = "d30f1f0e82918c166d80ff106309c928";
+    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (reduce) return;
+    if (ONCE_PER_SESSION) {
+      try { if (sessionStorage.getItem("splash-seen")) return; sessionStorage.setItem("splash-seen", "1"); } catch (e) {}
+    }
+
+    const ov = document.createElement("div");
+    ov.className = "splash";
+    ov.setAttribute("aria-hidden", "true");
+
+    const flood = document.createElement("div");
+    for (let i = 0; i < 56; i++) {
+      const id = IDS[Math.floor(Math.random() * IDS.length)];
+      const big = Math.random() < 0.28;
+      const w = big ? 26 + Math.random() * 14 : 9 + Math.random() * 10;
+      const t = document.createElement("div");
+      t.className = "tile";
+      t.style.left = (Math.random() * (100 - w) - 2) + "%";
+      t.style.top = (Math.random() * 100 - 10) + "%";
+      t.style.setProperty("--w", w + "%");
+      t.style.setProperty("--d", (Math.random() * 2.2).toFixed(2) + "s");
+      t.style.setProperty("--r", (Math.random() * 14 - 7).toFixed(1) + "deg");
+      const im = document.createElement("img");
+      im.src = blob(id);
+      im.alt = "";
+      t.appendChild(im);
+      flood.appendChild(t);
+    }
+    ov.appendChild(flood);
+
+    const face = document.createElement("div");
+    face.className = "pin";
+    face.style.left = "41%"; face.style.top = "24%";
+    face.style.setProperty("--r", "-7deg"); face.style.setProperty("--w", "21vw");
+    const fi = document.createElement("img"); fi.src = blob(HEADSHOT); fi.alt = "";
+    face.appendChild(fi);
+    ov.appendChild(face);
+
+    const card = document.createElement("div");
+    card.className = "card";
+    const ci = document.createElement("img"); ci.src = blob(CERT); ci.alt = "";
+    card.appendChild(ci);
+    ov.appendChild(card);
+
+    const sk = document.createElement("div");
+    sk.className = "skeleton";
+    sk.setAttribute("aria-hidden", "true");
+    ov.appendChild(sk);
+
+    let raf = 0, renderer = null, drawPageFn = null;
+    if (window.THREE) {
+      try {
+        const cv = document.createElement("canvas");
+        cv.className = "paper";
+        ov.insertBefore(cv, ov.firstChild);
+        renderer = new THREE.WebGLRenderer({ canvas: cv, alpha: true, antialias: true });
+        renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+        renderer.setClearColor(0x000000, 0);
+        const scene = new THREE.Scene();
+        const cam = new THREE.PerspectiveCamera(40, 1, 0.1, 100);
+        const DIST = 9;
+        cam.position.set(0, 0, DIST);
+        const loader = new THREE.TextureLoader();
+
+        // Floating paper (scatter stage)
+        const floats = [];
+        const PICKS = [HEADSHOT, CERT, "2b92a4b42fc1972fce5529351fec916c", "6b0f50be8a51fdabffc61b391f43cf31", "889e6378cda6f4f06549ff43cd4a8e21", "59e59fc7153e45a587120b863e7f1499"];
+        PICKS.forEach((id, i) => {
+          const geo = new THREE.PlaneGeometry(2.2, 2.8, 24, 12);
+          const lightNow = document.documentElement.dataset.theme === "light";
+          let tex;
+          if (!lightNow) tex = loader.load(blob(id));
+          else {
+            const cvs = document.createElement("canvas");
+            tex = new THREE.CanvasTexture(cvs);
+            const im = new Image();
+            im.onload = () => { cvs.width = im.naturalWidth; cvs.height = im.naturalHeight; const cx = cvs.getContext("2d"); cx.filter = "grayscale(1) sepia(0.6)"; cx.drawImage(im, 0, 0); tex.needsUpdate = true; };
+            im.src = blob(id);
+          }
+          const mat = new THREE.MeshStandardMaterial({ map: tex, transparent: true, opacity: 0.75, side: THREE.DoubleSide, color: lightNow ? 0xffffff : 0xbfe8d2 });
+          const mesh = new THREE.Mesh(geo, mat);
+          mesh.position.set(-4.6 + i * 1.85, Math.random() * 2 - 1, -1 - Math.random() * 2);
+          mesh.rotation.z = (Math.random() - 0.5) * 0.4;
+          floats.push({ mesh, geo, base: geo.attributes.position.array.slice(), phase: Math.random() * 6, speed: 0.8 + Math.random() * 0.8 });
+          scene.add(mesh);
+        });
+
+        // Paper fibre texture, used as the back of the page and for soft bump
+        const pc = document.createElement("canvas"); pc.width = 256; pc.height = 256;
+        const px = pc.getContext("2d");
+        const img = px.createImageData(256, 256);
+        for (let i = 0; i < img.data.length; i += 4) {
+          const n = 236 + Math.random() * 14;
+          img.data[i] = n; img.data[i + 1] = n - 4; img.data[i + 2] = n - 14; img.data[i + 3] = 255;
+        }
+        px.putImageData(img, 0, 0);
+        const paperTex = new THREE.CanvasTexture(pc);
+        paperTex.wrapS = paperTex.wrapT = THREE.RepeatWrapping;
+        paperTex.repeat.set(3, 3);
+        const pageCanvas = document.createElement("canvas");
+        const certTex = new THREE.CanvasTexture(pageCanvas);
+        const certImg = new Image();
+        const drawPage = () => {
+          const W = Math.max(2, Math.round(ov.clientWidth)), H = Math.max(2, Math.round(ov.clientHeight));
+          pageCanvas.width = W; pageCanvas.height = H;
+          const x = pageCanvas.getContext("2d");
+          x.fillStyle = "#F6F1E4";
+          if (document.documentElement.dataset.theme !== "light") x.fillStyle = "#0D2119";
+          x.fillRect(0, 0, W, H);
+          if (certImg.naturalWidth) {
+            const ia = certImg.naturalWidth / certImg.naturalHeight;
+            const vw = Math.min(W, H / ia);
+            x.save();
+            x.translate(W / 2, H / 2);
+            x.rotate(Math.PI / 2);
+            if (document.documentElement.dataset.theme === "light") x.filter = "grayscale(1) sepia(0.6)";
+            x.drawImage(certImg, -(vw * ia) / 2, -vw / 2, vw * ia, vw);
+            x.restore();
+          }
+          certTex.needsUpdate = true;
+        };
+        certImg.onload = drawPage;
+        certImg.src = blob(CERT);
+
+        scene.add(new THREE.HemisphereLight(0xffffff, 0x203025, 0.85));
+        const key = new THREE.DirectionalLight(0xfff6e6, 0.75);
+        key.position.set(-2, 4, 8);
+        scene.add(key);
+
+        const resizePaper = () => {
+          const w = ov.clientWidth, h = ov.clientHeight;
+          renderer.setSize(w, h, false);
+          cam.aspect = w / h;
+          cam.updateProjectionMatrix();
+        };
+        window.addEventListener("resize", resizePaper);
+        resizePaper();
+
+        // The turning page: its pivot is the left edge, the spine
+        let page = null;
+        const buildPage = () => {
+          const H = 2 * Math.tan(THREE.MathUtils.degToRad(cam.fov / 2)) * DIST;
+          const W = H * cam.aspect;
+          const geo = new THREE.PlaneGeometry(W, H, 40, 24);
+          geo.translate(W / 2, 0, 0);
+          const backGeo = geo.clone();
+          const group = new THREE.Group();
+          group.position.x = -W / 2;
+          const front = new THREE.Mesh(geo, new THREE.MeshStandardMaterial({ map: certTex, roughness: 0.85, metalness: 0, side: THREE.FrontSide }));
+          const back = new THREE.Mesh(backGeo, new THREE.MeshStandardMaterial({ color: 0xf4eedc, map: paperTex, bumpMap: paperTex, bumpScale: 0.02, roughness: 0.95, side: THREE.FrontSide }));
+          back.position.x = W;
+          back.rotation.y = Math.PI;
+          group.add(front, back);
+          group.visible = false;
+          scene.add(group);
+          page = { group, geos: [geo, backGeo], W };
+        };
+        buildPage();
+
+        const turn = { active: false, start: 0, dur: 2200 };
+        const easeInOut = (t) => t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+        const bendPage = (p, t) => {
+          const curl = Math.sin(p * Math.PI) * page.W * 0.05;
+          page.geos.forEach(g => {
+            const pos = g.attributes.position;
+            for (let v = 0; v < pos.count; v++) {
+              const x = pos.getX(v), y = pos.getY(v);
+              const u = Math.min(1, Math.max(0, x / page.W));
+              const soft = Math.sin(Math.PI * u) * (0.75 + 0.25 * Math.sin(t * 3 + u * 4 + y * 0.8));
+              pos.setZ(v, curl * soft * (1 - 0.35 * Math.abs(y) / (page.W * 0.6)));
+            }
+            pos.needsUpdate = true;
+            g.computeVertexNormals();
+          });
+        };
+
+        const drawPaper = (now) => {
+          const t = (now - t0) / 1000;
+          if (!turn.active) {
+            floats.forEach(p => {
+              const pos = p.geo.attributes.position;
+              for (let v = 0; v < pos.count; v++) {
+                const x = p.base[v * 3], y = p.base[v * 3 + 1];
+                pos.setZ(v, Math.sin(x * 2.2 + t * 2.4 * p.speed + p.phase) * 0.18 + Math.cos(y * 1.6 + t * 1.7) * 0.08);
+              }
+              pos.needsUpdate = true;
+            });
+          } else {
+            const p = Math.min(1, (now - turn.start) / turn.dur);
+            const e = easeInOut(p);
+            page.group.rotation.y = -e * Math.PI * 0.985;
+            bendPage(e, t);
+            if (p >= 1 && !turn.done) { turn.done = true; if (drawPageFn) drawPageFn(); }
+          }
+          renderer.render(scene, cam);
+          raf = requestAnimationFrame(drawPaper);
+        };
+        const t0 = performance.now();
+        raf = requestAnimationFrame(drawPaper);
+
+        // Start the turn: floating paper goes, the flat page takes over edge to edge
+        drawPageFn = () => {};
+        window.__splashTurn = () => {
+          floats.forEach(p => { p.mesh.visible = false; });
+          page.group.visible = true;
+          page.group.rotation.y = 0;
+          bendPage(0, 0);
+          turn.active = true;
+          turn.start = performance.now();
+        };
+        window.__splashTurnDone = () => turn.done === true;
+        window.__splashDispose = () => { renderer.dispose(); };
+      } catch (e) { renderer = null; }
+    }
+
+    document.body.appendChild(ov);
+
+    const timers = [];
+    timers.push(setTimeout(() => face.classList.add("on"), 1500));
+    timers.push(setTimeout(() => face.classList.add("fade"), 2600));
+    timers.push(setTimeout(() => card.classList.add("on"), 2600));
+    timers.push(setTimeout(() => card.classList.add("full"), 2800));
+    // Zoom ends at 3.9s: swap the DOM card for the WebGL page, clear the flood, start the turn
+    timers.push(setTimeout(() => {
+      card.style.display = "none";
+      flood.style.display = "none";
+      face.style.display = "none";
+      ov.classList.add("reveal");
+      if (window.__splashTurn) window.__splashTurn();
+      else turnFallback();
+    }, 3900));
+
+    // Fallback without WebGL: a quick fade of the card away
+    const turnFallback = () => { card.style.transition = "opacity 1.2s ease"; card.style.opacity = "0"; finishLater(1300); };
+
+    let loaded = document.readyState === "complete", removed = false;
+    const finish = () => {
+      if (removed) return;
+      removed = true;
+      cancelAnimationFrame(raf);
+      if (window.__splashDispose) window.__splashDispose();
+      ov.remove();
+    };
+    const waitForTurn = () => {
+      const poll = () => {
+        if (removed) return;
+        const done = window.__splashTurnDone ? window.__splashTurnDone() : true;
+        if (done) {
+          if (loaded) finish();
+          else ov.classList.add("waiting");
+        } else {
+          requestAnimationFrame(poll);
+        }
+      };
+      requestAnimationFrame(poll);
+    };
+    const finishLater = (ms) => setTimeout(() => { if (loaded) finish(); else { ov.classList.add("waiting"); } }, ms);
+    window.addEventListener("load", () => { loaded = true; if (ov.classList.contains("waiting")) finish(); });
+    timers.push(setTimeout(waitForTurn, 4000));
+    ov.addEventListener("click", () => { loaded = true; finish(); });
+  })();
+
+  const ICON = (id) => '<svg class="icon" aria-hidden="true"><use href="#' + id + '"/></svg>';
+  const CV_URL = "cv/Avanzado_Joemhay_CV.pdf";
+
+  const TAGS = [
+    { code: "ES", lang: "es", text: "Avanzado hacia el futuro." },
+    { code: "EN", lang: "en", text: "Advancing toward the future." }
+  ];
+  let tagIdx = 0;
+  document.getElementById("lang").addEventListener("click", () => {
+    tagIdx = tagIdx === 0 ? 1 : 0;
+    const t = document.getElementById("tagline");
+    t.textContent = TAGS[tagIdx].text;
+    t.lang = TAGS[tagIdx].lang;
+    document.getElementById("lang-label").textContent = TAGS[1 - tagIdx].code;
+  });
+
+  // Text with [[highlighted]] phrases becomes soft neon-highlighted words
+  function rich(parent, text) {
+    const parts = text.split(/\[\[|\]\]/);
+    parts.forEach((part, i) => {
+      if (!part) return;
+      if (i % 2 === 1) { const m = document.createElement("mark"); m.className = "hl"; m.textContent = part; parent.appendChild(m); }
+      else parent.appendChild(document.createTextNode(part));
+    });
+  }
+
+  // Tour: one page per company, with the cover, a lesson page, and the photos
+  const TOUR = [
+    { cover: true, kicker: "Cover", title: "Educational Tour, Davao City", byline: "25 November 2026", meta: "World of Adventures Travel and Tours",
+      img: ["2b92a4b42fc1972fce5529351fec916c", "The coaster welcome banner for the Educational Tour"],
+      paras: ["The Information Technology batch of Holy Cross of Davao College spent one day visiting offices and companies across the city. What follows is the journal of that day, one page per stop."] },
+    { kicker: "7:30 a.m. to 8:00 a.m.", title: "The Departure", byline: "Assembly on the HCDC campus",
+      paras: ["We gathered on campus, met our tour guides, and boarded the coaster assigned to our group. Twenty students and one faculty member rode together, with Ralph Mitchell Badayos as our tour guide."] },
+    { kicker: "9:00 a.m.", title: "Jairosoft, Inc.", byline: "The first company visit",
+      img: ["889e6378cda6f4f06549ff43cd4a8e21", "The Jairosoft building"],
+      paras: ["The day opened with prayer and the national anthem. The speakers talked about the company and the industry, and then [[Bubble]] was introduced: a platform for building apps and websites with drag and drop, where the code runs in the background."],
+      quote: "[[Plan first]], then write the PRD, the spec, the build, and the verification." },
+    { kicker: "12:00 p.m.", title: "An Interlude at Buffet 101", byline: "Lunch at SM Lanang",
+      img: ["4eb5bb2b4d20a89f84fb21b45192b56c", "Lunch at Buffet 101"],
+      paras: ["A lunch break between two visits, with a plate of dim sum, roast pork, and a good cup of tea before the afternoon."] },
+    { kicker: "2:00 p.m.", title: "ActiveSystems Software, Inc.", byline: "Founded in 2005",
+      img: ["f07fee0a4fb6af3b0971c77f5d0a9fd9", "The ActiveSystems Software sign"],
+      paras: ["The company's [[mission]] is to build the best software company, and its vision is to create systems for businesses. Its products are multifunctional and built for every field, and its clients come from many industries, with offices across Davao and Cebu."] },
+    { kicker: "3:30 p.m.", title: "Davao City Central 911", byline: "Central Communications and Emergency Response Center",
+      img: ["59e59fc7153e45a587120b863e7f1499", "The Central 911 station"],
+      paras: ["Central 911 is part of the City Disaster Risk Reduction and Management Office. It provides [[medical assistance, search and rescue, fire auxiliary, and K-9 services]], and it was launched on 27 September 2002."] },
+    { kicker: "4:00 p.m.", title: "Public Safety and Security Office", byline: "Oversight for the city's public safety offices",
+      img: ["700e0e389faed34d4caca54f175dd157", "The Public Safety and Security Office"],
+      paras: ["The office oversees the city's public safety offices, including DCPO. The ambulance bus is the centerpiece: it is larger than a standard ambulance and can [[treat three patients at once]]. The goal is to treat patients, not only to rescue them."] },
+    { kicker: "Recognition", title: "Certificates of Completion", byline: "25 November 2026",
+      imgs: [["f598e082bc0d26c375764cb10c032153", "Certificates of completion from World of Adventures Travel and Tours"], ["d30f1f0e82918c166d80ff106309c928", "The certificate of completion, Joemhay Christman D. Avanzado"]],
+      paras: ["Every company we visited is listed on the certificate: the Public Safety and Security Office, ActiveSystems Software, Inc., the City Disaster Risk Reduction and Management Office, and Jairosoft, Inc."] },
+    { kicker: "Lesson", title: "What I Am Taking Forward", byline: "A conclusion from the day",
+      img: ["6b0f50be8a51fdabffc61b391f43cf31", "The HCDC Learning Journal"],
+      list: [
+        "[[Write the PRD before the build.]] Let the AI interview you first, then cut scope early.",
+        "Harness the work: tools, context, rules, skills, and memory decide how well an AI helps you.",
+        "Software 3.0 and the agentic loop describe how the work now gets done. I want to learn further in this direction.",
+        "Public-service systems need authentication, authorization, isolation of information, and cybersecurity from the start."
+      ],
+      paras: ["[[Train your brain.]] The day showed me that good software is built for people who must rely on it, from a patient in an ambulance to a resident calling 911."] }
+  ];
+
+  const BOOKS = [
+    { id: "about", spine: "AboutMe.md", color: "#1A4A36", text: "#F3EEDC", accent: "#C9B48A", lcolor: "#1E3A4C", ltext: "#F8F4E8", laccent: "#C9B48A", kicker: "Chapter I", title: "About",
+      byline: "Avanzado, Joemhay", meta: "BS Information Technology, Holy Cross of Davao College", tags: "Davao, Philippines",
+      body: [
+        { p: "I study Information Technology and I like work that touches real people: a store that needs its inventory tracked, a volunteer group that needs a place to coordinate, a pet that needs a bowl that knows when it has eaten." },
+        { p: "Most of what I build starts as a [[database or a rule set]], then grows into an app, a game, or a small device. I care about the parts users never see: clean data, honest error messages, and interfaces that stay out of the way." },
+        { p: "[[Third Honor, Dean's Lister]] for the academic years 2023 to 2024 and 2024 to 2025." }
+      ] },
+    { id: "tour", spine: "Educational Tour", color: "#0F2A1F", text: "#F3EEDC", accent: "#8E2A34", lcolor: "#6B4A2E", ltext: "#F8F4E8", laccent: "#E8A36C", kicker: "Chapter III", title: "Educational Tour",
+      byline: "Davao, 25 November 2026", meta: "Managed by World of Adventures Travel and Tours", tags: "Davao, 25 November 2026", tour: true },
+    { id: "csms", spine: "CSMS", color: "#8E2A34", text: "#F8F4E8", accent: "#E8DFC9", lcolor: "#D9C7A0", ltext: "#1C2B22", laccent: "#3B4F5E", kicker: "Project", title: "Computer Service Management System",
+      byline: "Contributor", meta: "A fork of another developer's repository", tags: "Contributor",
+      image: "15f23ee1406d5cbcd729c8a7dad88416",
+      body: [ { p: "A repair and service system that keeps [[customers, devices, and tickets in one place]]. I contributed to this project, which is a fork of another developer's repository." } ],
+      links: [["Live site", "https://csms-ws101.infinityfree.io/?i=1", "i-ext"], ["Repository", "https://github.com/joemy14/Computer-Service-Management-System", "i-gh"]] },
+    { id: "janas", spine: "Jana's Boutique", color: "#2E6B4F", text: "#F3EEDC", accent: "#C9B48A", lcolor: "#0F4C66", ltext: "#F8F4E8", laccent: "#C9B48A", kicker: "Project", title: "Jana's Boutique",
+      byline: "IM101 group project", meta: "Next.js  ·  Supabase  ·  TypeScript", tags: "Next.js · Supabase · TypeScript",
+      image: "a564cd78f92955340030535f12f8378c",
+      body: [ { p: "An e-commerce storefront with [[login, cart, search, and an admin panel]] for managing products." } ],
+      links: [["Live site", "https://boutique-murex-alpha.vercel.app", "i-ext"], ["Repository", "https://github.com/joemy14/jana-s-boutique-ver2.0", "i-gh"]] },
+    { id: "petbowl", spine: "Smart Monitor 3D", color: "#4A3322", text: "#F3EEDC", accent: "#C9B48A", lcolor: "#C8B38A", ltext: "#1C2B22", laccent: "#0F4F6E", kicker: "Project", title: "Smart Pet Bowl Monitor",
+      byline: "Hardware design and 3D model", meta: "Arduino  ·  three.js  ·  HTML", tags: "Arduino · three.js · HTML",
+      image: "10b95e4657ed1027d2e194cf438a8563",
+      body: [ { p: "An Arduino bowl monitor that hangs inside the cage. The device is modeled in an [[interactive 3D viewer built with three.js]]." } ],
+      links: [["3D viewer", "https://pt101-3dmodel.vercel.app", "i-ext"], ["Repository", "https://github.com/joemy14/PT101-3DMODEL", "i-gh"]] },
+    { id: "netauto", spine: "netauto-crud", color: "#8E2A34", text: "#F8F4E8", accent: "#E8DFC9", lcolor: "#A8793E", ltext: "#F8F4E8", laccent: "#F3D7A6", kicker: "Project", title: "netauto-crud",
+      byline: "Automatic command runner for EVE-NG labs", meta: "Python  ·  Flask  ·  Netmiko", tags: "Python · Flask · Netmiko",
+      image: "4054b347b0bfccf9e989081d7f4b81d0",
+      body: [ { p: "An automatic command runner for command-line network devices in [[EVE-NG labs]]. Includes a web console with confirmation before deletes." } ],
+      links: [["Repository", "https://github.com/joemy14/netauto-crud", "i-gh"]] },
+    { id: "flashlearn", spine: "flashlearn", color: "#24523F", text: "#F3EEDC", accent: "#A6E6C4", lcolor: "#3F7F99", ltext: "#F8F4E8", laccent: "#E3D3B0", kicker: "Project", title: "flashlearn",
+      byline: "A flashcard study tool", meta: "TypeScript", tags: "TypeScript",
+      image: "e349747675b3dc5485153199c618a8ae",
+      body: [ { p: "A flashcard study tool that uses [[flashcards to help students learn more]] by studying or memorizing." } ],
+      links: [["Repository", "https://github.com/joemy14/flashlearn", "i-gh"]] },
+    { id: "resume", spine: "CV", color: "#0F2A1F", text: "#F3EEDC", accent: "#8E2A34", lcolor: "#3B4F5E", ltext: "#F3EEDC", laccent: "#E8B07A", kicker: "CV", title: "Curriculum vitae",
+      byline: "Joemhay Christman de Real Avanzado", meta: "Shown in the CV section of this page", tags: "CV, PDF",
+      body: [ { p: "Detail-oriented BS Information Technology student from Holy Cross of Davao College with a background in database systems, inventory tracking, and customer relations." } ],
+      links: [["Go to the CV", "#cv", "i-arrow"]] }
+  ];
+
+  // Index: one column of rows, name and descriptor on the left, aligned numbers on the right
+  const list = document.getElementById("index-list");
+  BOOKS.forEach((b, i) => {
+    const li = document.createElement("li");
+    const btn = document.createElement("button");
+    btn.type = "button";
+    const left = document.createElement("span");
+    left.className = "name";
+    left.textContent = b.title;
+    const meta = document.createElement("span");
+    meta.className = "meta";
+    meta.innerHTML = '<span class="num">J-' + String(i + 1).padStart(3, "0") + '</span>' + ICON("i-arrow");
+    btn.append(left, meta);
+    btn.addEventListener("click", () => openBook(b.id));
+    li.appendChild(btn);
+    list.appendChild(li);
+  });
+
+  const reader = document.getElementById("reader");
+  const leaf = document.getElementById("leaf");
+  const content = document.getElementById("r-content");
+  const closeBtn = document.getElementById("close");
+  let lastFocus = null;
+  let tourPage = 0;
+
+  function renderHead(kicker, title, byline, meta) {
+    content.innerHTML = "";
+    const k = document.createElement("p"); k.className = "kicker"; k.textContent = kicker;
+    const h = document.createElement("h2"); h.id = "reader-title"; h.textContent = title;
+    const b = document.createElement("p"); b.className = "byline"; b.textContent = byline || "";
+    const m = document.createElement("p"); m.className = "meta"; m.textContent = meta || "";
+    const r = document.createElement("div"); r.className = "rule";
+    content.append(k, h, b, m, r);
+  }
+
+  function renderTourPage() {
+    const pg = TOUR[tourPage];
+    renderHead(pg.kicker, pg.title, pg.byline, "Page " + (tourPage + 1) + " of " + TOUR.length);
+    const page = document.createElement("div");
+    page.className = "page" + (pg.cover ? " cover" : "");
+    const body = document.createElement("div");
+    body.className = "page-body";
+    (pg.imgs || []).forEach(p => { const f = document.createElement("figure"); const im = document.createElement("img"); im.src = blob(p[0]); im.alt = p[1]; im.loading = "lazy"; const c = document.createElement("figcaption"); c.textContent = p[1]; f.append(im, c); body.appendChild(f); });
+    if (pg.img) {
+      const f = document.createElement("figure");
+      const im = document.createElement("img");
+      im.src = blob(pg).img[0];
+      im.alt = pg.img[1];
+      im.loading = "lazy";
+      const c = document.createElement("figcaption"); c.textContent = pg.img[1];
+      f.append(im, c);
+      body.appendChild(f);
+    }
+    (pg.paras || []).forEach(t => { const p = document.createElement("p"); rich(p, t); body.appendChild(p); });
+    if (pg.quote) { const q = document.createElement("blockquote"); rich(q, pg.quote); body.appendChild(q); }
+    if (pg.list) {
+      const ul = document.createElement("ul"); ul.className = "lesson-list";
+      pg.list.forEach(t => { const li = document.createElement("li"); rich(li, t); ul.appendChild(li); });
+      body.appendChild(ul);
+    }
+    page.appendChild(body);
+    content.appendChild(page);
+
+    const pager = document.createElement("div");
+    pager.className = "pager";
+    const prev = document.createElement("button");
+    prev.type = "button"; prev.innerHTML = ICON("i-prev") + "<span>Previous</span>";
+    prev.disabled = tourPage === 0;
+    prev.addEventListener("click", () => { tourPage--; renderTourPage(); leaf.scrollTop = 0; });
+    const count = document.createElement("span"); count.className = "count"; count.textContent = (tourPage + 1) + " / " + TOUR.length;
+    const next = document.createElement("button");
+    next.type = "button"; next.innerHTML = "<span>Next</span>" + ICON("i-next");
+    next.disabled = tourPage === TOUR.length - 1;
+    next.addEventListener("click", () => { tourPage++; renderTourPage(); leaf.scrollTop = 0; });
+    pager.append(prev, count, next);
+    content.appendChild(pager);
+  }
+
+  function renderBook(b) {
+    renderHead(b.kicker, b.title, b.byline, b.meta);
+    if (b.image) { const f = document.createElement("figure"); const im = document.createElement("img"); im.src = blob(b).image; im.alt = b.title; im.loading = "lazy"; f.append(im); content.appendChild(f); }
+    (b.body || []).forEach(item => {
+      if (item.h) { const h = document.createElement("h3"); h.textContent = item.h; content.appendChild(h); }
+      if (item.p) { const p = document.createElement("p"); rich(p, item.p); content.appendChild(p); }
+    });
+    if (b.links) {
+      const row = document.createElement("div"); row.className = "links";
+      b.links.forEach(([label, href, ic]) => {
+        const a = document.createElement("a"); a.href = href;
+        if (href.startsWith("http")) { a.target = "_blank"; a.rel = "noopener"; }
+        a.innerHTML = ICON(ic) + "<span>" + label + "</span>";
+        row.appendChild(a);
+      });
+      content.appendChild(row);
+    }
+  }
+
+  function openBook(id) {
+    const b = BOOKS.find(x => x.id === id);
+    if (!b) return;
+    lastFocus = document.activeElement;
+    if (b.tour) { tourPage = 0; renderTourPage(); } else { renderBook(b); }
+    leaf.scrollTop = 0;
+    reader.classList.add("open");
+    reader.setAttribute("aria-hidden", "false");
+    closeBtn.focus();
+  }
+  function closeReader() {
+    reader.classList.remove("open");
+    reader.setAttribute("aria-hidden", "true");
+    if (lastFocus) lastFocus.focus();
+  }
+  closeBtn.addEventListener("click", closeReader);
+  reader.addEventListener("click", e => { if (e.target === reader) closeReader(); });
+  document.addEventListener("keydown", e => {
+    if (!reader.classList.contains("open")) return;
+    if (e.key === "Escape") closeReader();
+    const onTour = !!content.querySelector(".pager");
+    if (onTour && e.key === "ArrowRight" && tourPage < TOUR.length - 1) { tourPage++; renderTourPage(); }
+    if (onTour && e.key === "ArrowLeft" && tourPage > 0) { tourPage--; renderTourPage(); }
+  });
+
+  const toTop = document.getElementById("to-top");
+  toTop.addEventListener("click", () => window.scrollTo({ top: 0, behavior: "smooth" }));
+  window.addEventListener("scroll", () => toTop.classList.toggle("show", window.scrollY > window.innerHeight), { passive: true });
+
+  // ---- Three.js shelf ----
+  const stage = document.getElementById("stage");
+  const fallback = document.getElementById("fallback");
+  const hint = document.getElementById("hint");
+  function showFallback() { fallback.style.display = "block"; stage.style.display = "none"; hint.style.display = "none"; }
+  if (!window.THREE) { showFallback(); return; }
+
+  let renderer;
+  try { renderer = new THREE.WebGLRenderer({ antialias: true, alpha: false }); }
+  catch (e) { showFallback(); return; }
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+  renderer.setClearColor(0x0D2119, 1);
+  stage.appendChild(renderer.domElement);
+
+  const scene = new THREE.Scene();
+  scene.background = new THREE.Color(0x0D2119);
+  scene.fog = new THREE.Fog(0x0D2119, 14, 26);
+  const camera = new THREE.PerspectiveCamera(34, 1, 0.1, 100);
+  scene.add(new THREE.HemisphereLight(0xd8f2e4, 0x0a1a12, 0.9));
+  const key = new THREE.DirectionalLight(0xfff1d6, 0.7);
+  key.position.set(3, 8, 8);
+  scene.add(key);
+  const spot = new THREE.SpotLight(0xfff4e0, 1.6, 30, Math.PI / 6, 0.6, 1.2);
+  spot.position.set(0, 9, 7);
+  spot.target.position.set(0, 1.4, 0);
+  scene.add(spot, spot.target);
+
+  const walnut = new THREE.MeshStandardMaterial({ color: 0x4A3322, roughness: 0.7, metalness: 0.05 });
+  const panel = new THREE.MeshStandardMaterial({ color: 0x14302A, roughness: 1 });
+  sceneThemeSetter = (light) => {
+    const c = light ? 0xF6F1E4 : 0x0D2119;
+    scene.background = new THREE.Color(c);
+    scene.fog.color.set(c);
+    renderer.setClearColor(c, 1);
+    panel.color.set(light ? 0xE6DCC4 : 0x14302A);
+    books.forEach(m => {
+      const u = m.userData;
+      const p = light ? u.book.lcolor : u.book.color;
+      u.side.color.set(p);
+      u.spineMat.map = light ? u.texL : u.texD;
+      u.spineMat.needsUpdate = true;
+    });
+  };
+
+  const back = new THREE.Mesh(new THREE.BoxGeometry(7.0, 5.2, 0.2), panel);
+  back.position.set(0, 2.2, -0.9);
+  scene.add(back);
+  const plank = new THREE.Mesh(new THREE.BoxGeometry(6.4, 0.24, 2.4), walnut);
+  plank.position.set(0, -0.12, 0);
+  scene.add(plank);
+  const cap = new THREE.Mesh(new THREE.BoxGeometry(6.4, 0.14, 2.5), walnut);
+  cap.position.set(0, 0.07, 0.02);
+  scene.add(cap);
+  [-3.2, 3.2].forEach(x => {
+    const s = new THREE.Mesh(new THREE.BoxGeometry(0.2, 5.2, 2.4), walnut);
+    s.position.set(x, 2.2, 0);
+    scene.add(s);
+  });
+
+  function spineTexture(b, h, light) {
+    const W = 128, H = Math.round(W * h / 0.62);
+    const c = document.createElement("canvas");
+    c.width = W; c.height = H;
+    const x = c.getContext("2d");
+    const P = light ? { color: b.lcolor, text: b.ltext, accent: b.laccent } : { color: b.color, text: b.text, accent: b.accent };
+    x.fillStyle = P.color; x.fillRect(0, 0, W, H);
+    x.fillStyle = P.accent; x.fillRect(0, 24, W, 4); x.fillRect(0, H - 28, W, 4);
+    x.save();
+    x.translate(W / 2, H / 2); x.rotate(Math.PI / 2);
+    x.fillStyle = P.text; x.textAlign = "center"; x.textBaseline = "middle";
+    x.font = "700 " + (b.spine.length > 12 ? 50 : 62) + "px 'Cormorant Garamond', Georgia, serif";
+    x.fillText(b.spine, 0, 0);
+    x.restore();
+    const t = new THREE.CanvasTexture(c);
+    t.anisotropy = 4;
+    return t;
+  }
+
+  const books = [];
+  const spacing = 0.66, bookW = 0.46;
+  BOOKS.forEach((b, i) => {
+    const h = 3.0 + ((i * 37) % 7) * 0.09;
+    const pages = new THREE.MeshStandardMaterial({ color: 0xF1EBD6, roughness: 0.9 });
+    const side = new THREE.MeshStandardMaterial({ color: b.color, roughness: 0.55 });
+    const texD = spineTexture(b, h, false);
+    const texL = spineTexture(b, h, true);
+    const spineMat = new THREE.MeshStandardMaterial({ map: texD, roughness: 0.45 });
+    const mesh = new THREE.Mesh(new THREE.BoxGeometry(bookW, h, 1.5), [side, side, pages, pages, spineMat, side]);
+    const x = (i - (BOOKS.length - 1) / 2) * spacing;
+    const restY = h / 2 + 0.12;
+    mesh.position.set(x, restY - 2.6, 0.1);
+    mesh.userData = { book: b, restY, baseZ: 0.1, targetZ: 0.1, targetRotY: 0, introAt: 0.25 + i * 0.1, intro: 0, side, spineMat, texD, texL };
+    scene.add(mesh);
+    books.push(mesh);
+  });
+  sceneThemeSetter(document.documentElement.dataset.theme === "light");
+
+  const ray = new THREE.Raycaster();
+  const ptr = new THREE.Vector2();
+  let hovered = null;
+  const canvas = renderer.domElement;
+  function setPointer(e) {
+    const r = canvas.getBoundingClientRect();
+    ptr.x = ((e.clientX - r.left) / r.width) * 2 - 1;
+    ptr.y = -((e.clientY - r.top) / r.height) * 2 + 1;
+  }
+  function pick() {
+    ray.setFromCamera(ptr, camera);
+    const hit = ray.intersectObjects(books, false)[0];
+    return hit ? hit.object : null;
+  }
+  canvas.addEventListener("pointermove", e => {
+    setPointer(e);
+    const m = pick();
+    if (m !== hovered) {
+      if (hovered) { hovered.userData.targetZ = hovered.userData.baseZ; hovered.userData.targetRotY = 0; }
+      hovered = m;
+      if (m) m.userData.targetZ = 0.8;
+      canvas.style.cursor = m ? "pointer" : "default";
+      hint.textContent = m ? m.userData.book.title + ", click to read" : "Hover a spine, then click to open.";
+    }
+    if (m) m.userData.targetRotY = ptr.x * 0.1;
+  });
+  canvas.addEventListener("pointerleave", () => {
+    if (hovered) { hovered.userData.targetZ = hovered.userData.baseZ; hovered.userData.targetRotY = 0; hovered = null; }
+    hint.textContent = "Hover a spine, then click to open.";
+  });
+  canvas.addEventListener("click", e => {
+    setPointer(e);
+    const m = pick();
+    if (m) openBook(m.userData.book.id);
+  });
+
+  const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  let t0 = performance.now();
+  function frame(now) {
+    const dt = Math.min((now - t0) / 1000, 0.05);
+    t0 = now;
+    books.forEach(m => {
+      const u = m.userData;
+      if (u.introAt > 0) { u.introAt -= dt; m.position.y = u.restY - 2.6; }
+      else if (u.intro < 1) {
+        u.intro = Math.min(1, u.intro + dt / 0.9);
+        const e = reduce ? 1 : 1 - Math.pow(1 - u.intro, 3);
+        m.position.y = (u.restY - 2.6) + 2.6 * e;
+      }
+      const k = reduce ? 1 : Math.min(1, 10 * dt);
+      m.position.z += (u.targetZ - m.position.z) * k;
+      m.rotation.y += (u.targetRotY - m.rotation.y) * k;
+    });
+    renderer.render(scene, camera);
+    requestAnimationFrame(frame);
+  }
+  function resize() {
+    const w = stage.clientWidth, h = stage.clientHeight;
+    renderer.setSize(w, h, false);
+    camera.aspect = w / h;
+    const fit = camera.aspect < 1.4 ? 12.5 : 10;
+    camera.position.set(0, 2.2, fit);
+    camera.lookAt(0, 1.7, 0);
+    camera.updateProjectionMatrix();
+  }
+  window.addEventListener("resize", resize);
+  resize();
+  requestAnimationFrame(frame);
+})();
+</script>
+</body>
+</html>
